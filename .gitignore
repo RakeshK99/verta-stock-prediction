@@ -1,0 +1,142 @@
+# Verta Stock Prediction Project - .gitignore
+
+# Kaggle API credentials (sensitive)
+Kaggle Settings.json
+~/.kaggle/kaggle.json
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# celery beat schedule file
+celerybeat-schedule
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Data files (large files)
+data/raw/Stocks/
+data/raw/ETFs/
+data/raw/Data/
+data/raw/*.zip
+data/raw/*.csv
+data/interim/*.parquet
+data/features/*.parquet
+data/raw/kaggle_dataset_summary.json
+
+# Model files (can be large)
+models/*.pkl
+models/*.joblib
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+debug_data.py
+
+# Large data files that should be downloaded separately
+*.h5
+*.hdf5
+*.parquet
+*.feather
+
+# Keep some data files for documentation
+!data/raw/combined_stock_data.csv
+!data/interim/cleaned_stock_data.parquet
+!data/features/feature_matrix.parquet

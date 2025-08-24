@@ -1,0 +1,117 @@
+# Verta Configuration File
+
+# Data Configuration
+data:
+  raw_dir: "./data/raw"
+  interim_dir: "./data/interim"
+  features_dir: "./data/features"
+  symbols: ["AAPL", "MSFT", "GOOGL", "AMZN", "TSLA", "NVDA", "META", "NFLX", "JPM", "JNJ", "V", "PG", "UNH", "HD", "MA", "DIS", "PYPL", "BAC", "ADBE", "CRM"]
+  start_date: "2015-01-01"
+  end_date: "2017-11-10"
+  
+# Feature Engineering
+features:
+  technical_indicators:
+    - "sma"
+    - "ema"
+    - "rsi"
+    - "macd"
+    - "bollinger_bands"
+    - "stochastic"
+    - "williams_r"
+    - "cci"
+    - "adx"
+    - "obv"
+  
+  rolling_windows: [5, 10, 20, 50]
+  rolling_stats:
+    - "mean"
+    - "std"
+    - "min"
+    - "max"
+    - "skew"
+    - "kurt"
+  
+  price_features:
+    - "returns"
+    - "log_returns"
+    - "volatility"
+    - "high_low_ratio"
+    - "close_open_ratio"
+  
+  volume_features:
+    - "volume_sma_ratio"
+    - "volume_price_trend"
+    - "money_flow_index"
+
+# Model Configuration
+models:
+  classifier:
+    type: "RandomForest"
+    params:
+      n_estimators: 100
+      max_depth: 10
+      random_state: 42
+      class_weight: "balanced"
+  
+  regressor:
+    type: "XGBoost"
+    params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      random_state: 42
+  
+  train_test_split: 0.8
+  validation_split: 0.2
+  random_state: 42
+
+# Backtesting Configuration
+backtest:
+  initial_capital: 100000
+  transaction_cost_pct: 0.001
+  slippage_pct: 0.0005
+  position_size_pct: 0.1
+  stop_loss_pct: 0.05
+  take_profit_pct: 0.10
+  
+  strategy:
+    type: "momentum"
+    lookback_period: 20
+    threshold: 0.6
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  workers: 4
+
+# Logging
+logging:
+  level: "INFO"
+  file: "./logs/verta.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Performance Metrics
+metrics:
+  classification:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+  
+  regression:
+    - "mse"
+    - "mae"
+    - "r2"
+    - "mape"
+  
+  trading:
+    - "sharpe_ratio"
+    - "max_drawdown"
+    - "total_return"
+    - "volatility"
+    - "calmar_ratio"
+    - "sortino_ratio"
